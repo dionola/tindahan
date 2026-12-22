@@ -45,12 +45,26 @@ You need a free [Cloudflare](https://dash.cloudflare.com/sign-up) account and a 
 
    [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dionola/tindahan)
 2. Open your new shop address and type your setup code.
-3. Follow the steps, then press **Open my shop**.
+3. Follow the nine steps. Have your logo, a few product photos, your prices and your GCash number ready.
+4. Press **Open my shop**, and place one test order yourself.
 
 Save the recovery code it gives you. It is the only way back in if you lose your device.
 
 **To receive emails in your inbox** you need your own web address on Cloudflare: open Email Routing and send the
 address you want to this Worker.
+
+## Using it every day
+
+Add `/admin` to your shop address and sign in with your fingerprint or face.
+
+| To | Do this |
+|---|---|
+| Add products | **Products**, then **Add a product**. For a long list, **Add many** takes a spreadsheet |
+| Send an order | **Orders**, then **Mark as packed**, **on the way** and **delivered**. **Text an update** writes the message for you |
+| Record a payment | **Orders**, then **Mark as paid** once the money arrives |
+| Answer a shopper | A number on **Inbox** means someone is waiting. The assistant steps back when you reply |
+| Change the shop | **Look** has colours and layout. **Settings** has logo, payments, delivery and what the assistant knows |
+| Take a break | **Home**, then **Close it for now** |
 
 ## Not included yet
 
