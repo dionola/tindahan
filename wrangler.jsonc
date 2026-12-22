@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tindahan",
+  "main": "dist/index.js",
+  "build": { "command": "node scripts/build.mjs", "watch_dir": ["src", "client"] },
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js"] }],
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public" },
+  // The id is filled in by the Deploy to Cloudflare button (or by `wrangler d1 create`).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tindahan", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  // Used only by the chat assistant. In local development it calls your own Cloudflare account.
+  "ai": { "binding": "AI", "remote": true },
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "tindahan",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.27.0",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/cormorant": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/sora": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wrangler": "4.173.1"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "^14.2.0",
+    "@simplewebauthn/server": "^14.2.0",
+    "hono": "^5.0.3",
+    "postal-mime": "^4.2.1"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "pnpm build && wrangler d1 migrations apply DB --local && wrangler dev",
+    "deploy": "pnpm build && wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "typecheck": "tsc && tsc -p client",
+    "test": "vitest run",
+    "test:assistant": "vitest run --config vitest.assistant.ts",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "description": "A small online shop you set up in the browser, hosted free on Cloudflare.",
+  "license": "MIT"
+}
