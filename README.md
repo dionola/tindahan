@@ -53,6 +53,9 @@ Save the recovery code it gives you. It is the only way back in if you lose your
 **To receive emails in your inbox** you need your own web address on Cloudflare: open Email Routing and send the
 address you want to this Worker.
 
+**[Read the full guide](docs/guide.md)** for every step with pictures: photos, products, spreadsheets, orders, the
+assistant, your own web address, and what to do when something goes wrong.
+
 ## Using it every day
 
 Add `/admin` to your shop address and sign in with your fingerprint or face.
