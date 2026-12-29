@@ -73,9 +73,9 @@ try {
   await heading('What is your shop called?')
 
   // 2. Name and kind.
-  await page.getByLabel('Shop name').fill('Rise & Crumb')
-  await page.getByLabel('One line about it').fill('Bread worth waking up for')
-  await page.getByText('Food and baking').click()
+  await page.getByLabel('Shop name').fill('Tahanan')
+  await page.getByLabel('One line about it').fill('The art of living well')
+  await page.getByText('Home and decor').click()
   await save()
   await page.getByLabel('Mobile number for shoppers').fill('0917 555 0100')
   await save()
@@ -83,9 +83,9 @@ try {
   // 3. Logo and big picture: real photos from the sample shelf.
   await heading('Do you have a logo?')
   const photo = async (name) => ({ name: `${name}.webp`, mimeType: 'image/webp', buffer: await readFile(p(`public/samples/${name}.webp`)) })
-  await page.locator('input[type=file]').first().setInputFiles(await photo('cookie'))
+  await page.locator('input[type=file]').first().setInputFiles(await photo('logo'))
   await page.locator('.upload img').first().waitFor()
-  await page.locator('input[type=file]').nth(1).setInputFiles(await photo('loaf'))
+  await page.locator('input[type=file]').nth(1).setInputFiles(await photo('hero'))
   await page.locator('.upload img').nth(1).waitFor()
   await page.frameLocator('iframe').locator('.mark img').waitFor()
   await page.frameLocator('iframe').locator('.hero-picture.has-photo img').waitFor()
@@ -93,9 +93,9 @@ try {
   await shot('guide-logo')
   await save()
 
-  // 4. Look: the food shop starts on Magazine. The same shot is the README's setup picture.
+  // 4. Look: a home shop starts on Minimal. The same shot is the README's setup picture.
   await heading('Pick a look')
-  assert.equal(await page.locator('input[name=preset]:checked').getAttribute('value'), 'magazine')
+  assert.equal(await page.locator('input[name=preset]:checked').getAttribute('value'), 'space')
   await page.waitForLoadState('load')
   await page.frameLocator('iframe').locator('.card').nth(5).waitFor()
   await settlePreview()
@@ -117,7 +117,7 @@ try {
   await page.getByText('GCash', { exact: true }).click()
   await save()
   await page.getByText('Fill in the account name and number').waitFor()
-  await page.locator('input[name="gcash.name"]').fill('Sample Baker')
+  await page.locator('input[name="gcash.name"]').fill('Tahanan')
   await page.locator('input[name="gcash.number"]').fill('0917 555 0100')
   await shot('guide-payments')
   await save()
@@ -131,7 +131,7 @@ try {
   await heading('Add your products')
   await page.getByRole('button', { name: 'Add samples' }).click()
   await page.getByText('You have 6 products.').waitFor()
-  const csv = 'Name,Price,Stock,Category,Description\n"Ube pandesal, box of 10",₱180.00,20,Bread,Soft and purple\nBad row,free,1,,\n,20,1,,\n'
+  const csv = 'Name,Price,Stock,Category,Description\n"Linen table runner",₱890.00,20,Table,Washed linen in a warm oat shade\nBad row,free,1,,\n,20,1,,\n'
   await page.locator('input[name=file]').setInputFiles({ name: 'p.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) })
   await page.getByRole('button', { name: 'Upload' }).click()
   await page.getByText('Row 3 (Bad row): "free" is not a price.').waitFor()
@@ -140,7 +140,7 @@ try {
   await page.locator('.setup > main').evaluate((m) => m.scrollTo(0, 0))
   await shot('guide-products')
   await page.getByText('Add one by hand').click()
-  await page.getByLabel('Name', { exact: true }).fill('Last cinnamon roll')
+  await page.getByLabel('Name', { exact: true }).fill('Amber glass candle')
   await page.locator('input[name=price]').fill('95')
   await page.locator('input[name=stock]').fill('1')
   await page.getByRole('button', { name: 'Save product' }).click()
@@ -149,11 +149,11 @@ try {
 
   // 8. Assistant and pages.
   await heading('Who answers questions?')
-  await page.getByLabel('Things it should know').fill('Returns are not possible for food, but we replace anything that arrives damaged if you message us the same day.\nCustom cakes need 3 days notice.')
-  await page.getByLabel('Facebook page').fill('https://example.com/riseandcrumb')
+  await page.getByLabel('Things it should know').fill('Returns are accepted within 7 days in the original packaging.\nCustom orders need 3 days notice.')
+  await page.getByLabel('Facebook page').fill('https://example.com/tahanan')
   await save()
   await page.getByText('The Facebook address should look like').waitFor()
-  await page.getByLabel('Facebook page').fill('https://facebook.com/riseandcrumb')
+  await page.getByLabel('Facebook page').fill('https://facebook.com/tahanan')
   await page.getByText('Add a “Message us on Facebook” button').click()
   await save()
 
@@ -173,14 +173,14 @@ try {
   await heading('Nothing to pack right now')
 
   // A misspelled search, a real order, the contact form and a chat.
-  await shopper.goto('/?q=cinamon+rol')
-  await shopper.locator('.card', { hasText: 'Last cinnamon roll' }).click()
+  await shopper.goto('/?q=amber+glas+candel')
+  await shopper.locator('.card', { hasText: 'Amber glass candle' }).click()
   await shopper.getByText('Only 1 left').waitFor()
   const other = await browser.newContext({ baseURL: BASE })
   const second = await other.newPage()
   second.setDefaultTimeout(12000)
   for (const p of [shopper, second]) {
-    await p.goto('/p/last-cinnamon-roll')
+    await p.goto('/p/amber-glass-candle')
     await p.getByRole('button', { name: 'Add to cart' }).click()
     await p.getByRole('link', { name: 'Check out' }).click()
     await p.getByLabel('Your name').fill('Sam Cruz')
@@ -200,7 +200,7 @@ try {
   await shopper.goto('/contact')
   await shopper.getByLabel('Your name').fill('Jo Reyes')
   await shopper.getByLabel('Email or mobile number').fill('jo@example.com')
-  await shopper.getByLabel('Message', { exact: true }).fill('Do you bake for offices?')
+  await shopper.getByLabel('Message', { exact: true }).fill('Do you gift wrap for corporate orders?')
   await shopper.getByRole('button', { name: 'Send' }).last().click()
   await shopper.getByText('Message sent').waitFor()
 
@@ -240,11 +240,11 @@ try {
 
   // A product with sizes, with its option rows showing.
   await page.goto('/admin/products/new')
-  await page.getByLabel('Name', { exact: true }).fill('Bakery shirt')
+  await page.getByLabel('Name', { exact: true }).fill('Linen apron')
   await page.locator('input[name=price]').fill('350')
   await page.getByText('Sizes, colours or other options').click()
   await page.getByLabel('Sizes', { exact: true }).fill('Small, Large')
-  await page.getByLabel('Colours', { exact: true }).fill('Red, Blue')
+  await page.getByLabel('Colours', { exact: true }).fill('Sand, Slate')
   await page.getByRole('button', { name: 'Make the list' }).click()
   await page.getByLabel('Price of option 4').fill('380')
   await page.getByLabel('Stock of option 4').fill('7')
@@ -254,9 +254,9 @@ try {
   await page.getByRole('button', { name: 'Save product' }).click()
   await page.waitForURL(/\/admin\/products\?added=1$/)
 
-  // A second order (two shirts, Large Blue), so the dashboard has one to pack at the end.
-  await shopper.goto('/p/bakery-shirt')
-  await shopper.locator('.picks label', { hasText: 'Large, Blue' }).click()
+  // A second order (two aprons, Large Slate), so the dashboard has one to pack at the end.
+  await shopper.goto('/p/linen-apron')
+  await shopper.locator('.picks label', { hasText: 'Large, Slate' }).click()
   await shopper.getByLabel('Quantity').fill('2')
   await shopper.getByRole('button', { name: 'Add to cart' }).click()
   await shopper.getByRole('link', { name: 'Check out' }).click()
@@ -264,7 +264,7 @@ try {
   await shopper.getByLabel('Mobile number').fill('0918 555 0123')
   await shopper.getByLabel('Full address').fill('12 Sample Street, Barangay Uno, Quezon City')
   await shopper.getByRole('button', { name: 'Place order' }).click()
-  await shopper.getByText('2 × Bakery shirt, Large, Blue').waitFor()
+  await shopper.getByText('2 × Linen apron, Large, Slate').waitFor()
 
   // The dashboard.
   await page.goto('/admin')
@@ -288,7 +288,7 @@ try {
   }
   // Put the shop back on its suggested look.
   await page.goto('/admin/look')
-  await page.locator('.presets label:has(input[value="magazine"])').click()
+  await page.locator('.presets label:has(input[value="space"])').click()
   await save()
   await page.waitForURL(/saved=1/)
 
