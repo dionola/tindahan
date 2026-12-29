@@ -273,8 +273,8 @@ try {
 
   // The eight looks, on the same shop, in the Diurne suite's order.
   const looks = [['photo', 'Photo'], ['space', 'Minimal'], ['type', 'Big type'], ['magazine', 'Magazine'], ['ink', 'One ink'], ['paper', 'Paper'], ['collage', 'Collage'], ['screen', 'Screen']]
-  // Each tile is 400 x 277.5 in the sheet: a 1440 x 999 window fills it without cropping the sides.
-  await shopper.setViewportSize({ width: 1440, height: 999 })
+  // Each tile is 400 x 450 in the sheet: a 1440 x 1620 window fills it without cropping and shows the product cards too.
+  await shopper.setViewportSize({ width: 1440, height: 1620 })
   for (const [id, name] of looks) {
     await page.goto('/admin/look')
     await page.locator(`.presets label:has(input[value="${id}"])`).click()
@@ -292,10 +292,10 @@ try {
   await save()
   await page.waitForURL(/saved=1/)
 
-  // The eight homes as one 4 x 2 sheet, 1600 wide, as docs/images/looks.webp.
+  // The eight homes as one 4 x 2 sheet, 1600 x 900, as docs/images/looks.webp.
   const tiles = await Promise.all(looks.map(async ([id]) => `data:image/png;base64,${(await readFile(p(WORK, `theme-${id}.png`))).toString('base64')}`))
-  const sheet = await browser.newPage({ viewport: { width: 1600, height: 555 }, deviceScaleFactor: 1 })
-  await sheet.setContent(`<style>*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:repeat(4,400px);grid-auto-rows:277.5px;background:#fff}img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}</style>${tiles.map((src) => `<img src="${src}">`).join('')}`)
+  const sheet = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 })
+  await sheet.setContent(`<style>*{box-sizing:border-box}body{margin:0;display:grid;grid-template-columns:repeat(4,400px);grid-auto-rows:450px;background:#fff}img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}</style>${tiles.map((src) => `<img src="${src}">`).join('')}`)
   await sheet.evaluate(() => Promise.all([...document.images].map((img) => img.decode())))
   await sheet.screenshot({ path: p(WORK, 'looks.png') })
   await sheet.close()

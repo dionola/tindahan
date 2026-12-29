@@ -149,6 +149,22 @@ Chats, contact form messages and emails all arrive in **Inbox**. A number means 
 To teach it something, open **Settings**, then **Assistant and pages**, and add a line under **Things it should know**.
 To switch it off, untick **Let the assistant answer first**. Chats then come straight to you.
 
+## The eight looks
+
+The looks are the same eight themes as the Diurne suite. Each one changes the colours, lettering, shapes and layout,
+and works on every page of the shop.
+
+| Look | The idea | Suggested for |
+|---|---|---|
+| Photo | The picture is the page: edge-to-edge photos on a dark ground | Beauty and wellness |
+| Minimal | Warm paper, light type, hairlines and a lot of air | Home and decor |
+| Big type | Two colours and enormous heavy letters, turned over at each section | Clothes and accessories |
+| Magazine | Warm paper, serif headlines, hairlines and italic notes | Food and baking |
+| One ink | A single colour printed in dots on cream paper | Plants and crafts |
+| Paper | Tickets on brown card, set in fat serif and typewriter | Jewellery and gifts |
+| Collage | Cut out and stuck down, a little crooked | Toys and kids |
+| Screen | A green terminal in the dark, with scanlines | Gadgets and collectibles |
+
 ## Changing the shop
 
 | To change | Go to |
