@@ -7,7 +7,7 @@ import { cartLines, categories, centavos, deliveryFee, findProducts, loadSetting
 import { answer, mayAnswer, monthUsage } from './helper'
 import { addMessage, CHANNELS, openThread, receiveEmail, threadMessages, unreadCount, type Channel, type Thread } from './inbox'
 import { AdminPage, CodePage, CostPage, Dashboard, DeliveryForm, HelperForm, InboxPage, LogoForm, LookForm, OpenStep, OrdersPage, OwnerForm, PaymentsForm, ProductForm, ProductsPage, ProductsStep, RecoveryPage, SettingsPage, SetupPage, ShopForm, SignInPage, stepNames, type Check, type Step, type Totals } from './owner'
-import { drawingSvg, samplesFor } from './samples'
+import { sampleUrl, samplesFor } from './samples'
 import { areasOf, CartPage, CheckoutPage, ContactPage, Home, InfoPage, OrderPage, payWays, PICKUP, PrivacyPage, ProductPage, ShopPage, SoonPage } from './shop'
 import { KINDS, parseTheme, presetTheme } from './theme'
 
@@ -163,9 +163,9 @@ const myThread = async (c: C) => {
   const token = getCookie(c, 'chat')
   return token ? c.env.DB.prepare('SELECT * FROM threads WHERE token_hash = ?').bind(await tokenHash(token)).first<Thread>() : null
 }
-/** What the shopper's chat box needs. Sample products have drawings instead of photos. */
+/** What the shopper's chat box needs. Sample products point at their bundled photo. */
 const chatMessages = async (c: C, thread: Thread, after: number) => (await threadMessages(c.env.DB, thread.id, after)).map((m) => ({
-  ...m, products: (JSON.parse(m.products) as Product[]).map((p) => ({ ...p, drawing: p.image.startsWith('sample:') ? drawingSvg(p.image.slice(7)) : undefined })),
+  ...m, products: (JSON.parse(m.products) as Product[]).map((p) => ({ ...p, picture: p.image.startsWith('sample:') ? sampleUrl(p.image.slice(7)) : undefined })),
 }))
 shop.get('/chat', async (c) => {
   const thread = await myThread(c)
@@ -260,7 +260,7 @@ owner.post('/owner/image', async (c) => {
   return c.json({ id })
 })
 
-const imageId = (value: string | undefined) => (/^[0-9a-f]{32}$/.test(value ?? '') || /^sample:[a-z]+$/.test(value ?? '') ? value! : '')
+const imageId = (value: string | undefined) => (/^[0-9a-f]{32}$/.test(value ?? '') || /^sample:[a-z-]+$/.test(value ?? '') ? value! : '')
 const pageLink = (value: string | undefined, host: RegExp) => {
   try { const url = new URL(value ?? ''); return url.protocol === 'https:' && host.test(url.hostname) ? url.href : null } catch { return value ? null : '' }
 }

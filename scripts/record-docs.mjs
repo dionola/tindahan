@@ -63,11 +63,6 @@ try {
   await cdp.send('WebAuthn.enable')
   await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } })
 
-  const logo = await page.evaluate(() => {
-    const c = Object.assign(document.createElement('canvas'), { width: 300, height: 300 }); const pen = c.getContext('2d')
-    pen.fillStyle = '#7a1fa2'; pen.beginPath(); pen.arc(150, 150, 140, 0, 7); pen.fill(); pen.fillStyle = '#ffb300'; pen.fillRect(100, 100, 100, 100)
-    return c.toDataURL('image/png').split(',')[1]
-  })
 
   // 1. A new shop: the setup code.
   await page.goto('/')
@@ -85,11 +80,15 @@ try {
   await page.getByLabel('Mobile number for shoppers').fill('0917 555 0100')
   await save()
 
-  // 3. Logo.
+  // 3. Logo and big picture: real photos from the sample shelf.
   await heading('Do you have a logo?')
-  await page.locator('input[type=file]').first().setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from(logo, 'base64') })
+  const photo = async (name) => ({ name: `${name}.webp`, mimeType: 'image/webp', buffer: await readFile(p(`public/samples/${name}.webp`)) })
+  await page.locator('input[type=file]').first().setInputFiles(await photo('cookie'))
   await page.locator('.upload img').first().waitFor()
+  await page.locator('input[type=file]').nth(1).setInputFiles(await photo('loaf'))
+  await page.locator('.upload img').nth(1).waitFor()
   await page.frameLocator('iframe').locator('.mark img').waitFor()
+  await page.frameLocator('iframe').locator('.hero-picture.has-photo img').waitFor()
   await settlePreview()
   await shot('guide-logo')
   await save()

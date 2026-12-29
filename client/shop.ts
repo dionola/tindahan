@@ -34,7 +34,7 @@ if (form) {
 }
 
 /* ---------- Chat ---------- */
-type Message = { id: number; sender: string; text: string; products: { slug: string; title: string; price: number; price_varies: number; image: string; drawing?: string }[] }
+type Message = { id: number; sender: string; text: string; products: { slug: string; title: string; price: number; price_varies: number; image: string; picture?: string }[] }
 const box = document.querySelector<HTMLElement>('[data-chat]')
 const opener = document.querySelector<HTMLElement>('[data-chat-open]')
 if (box && opener && window.top === window) {
@@ -59,8 +59,7 @@ if (box && opener && window.top === window) {
       const item = line(m.sender, m.text)
       for (const p of m.products) {
         const link = Object.assign(document.createElement('a'), { href: `/p/${p.slug}`, className: 'chat-find' })
-        const picture = p.image && !p.image.startsWith('sample:') ? Object.assign(new Image(), { src: `/image/${p.image}`, alt: '' }) : document.createElement('i')
-        if (p.drawing) picture.innerHTML = p.drawing // our own drawing, never something a person typed
+        const picture = p.image && !p.image.startsWith('sample:') ? Object.assign(new Image(), { src: `/image/${p.image}`, alt: '' }) : p.picture ? Object.assign(new Image(), { src: p.picture, alt: '' }) : document.createElement('i')
         link.append(picture, Object.assign(document.createElement('span'), { textContent: p.title }), Object.assign(document.createElement('span'), { textContent: `${p.price_varies ? 'From ' : ''}${peso(p.price)}` }))
         item.append(link)
       }

@@ -32,7 +32,6 @@ input,textarea,select{font:inherit;color:var(--ink);background:var(--surface);bo
 
 .shot{position:relative;aspect-ratio:var(--photo);background:var(--soft);border-radius:var(--radius);overflow:hidden;display:grid;place-items:center;color:var(--on-soft)}
 .shot img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.drawing{width:62%;height:62%}.drawing .a{fill:var(--primary)}.drawing .b{fill:var(--accent)}.drawing .c{fill:var(--on-soft)}
 .initial{font:var(--heading-weight) 4rem/1 var(--heading);opacity:.5}
 
 .hero{display:grid;margin-bottom:var(--section)}
@@ -196,8 +195,6 @@ fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:.5re
 [data-preset=type] .hero .button{background:var(--bg);color:var(--ink);border-radius:0;font-weight:760;letter-spacing:-.01em}
 [data-preset=type] .hero-picture.has-photo img,[data-preset=type] .shot{border-radius:0}
 [data-preset=type] .shot{background:color-mix(in srgb,var(--bg) 82%,#000)}
-[data-preset=type] .drawing .b{fill:var(--ink)}
-[data-preset=type] .drawing .c{fill:color-mix(in srgb,var(--bg) 55%,var(--ink))}
 [data-preset=type] .products h2{font-size:clamp(2.2rem,5vw,4.4rem);margin-bottom:1.4rem}
 [data-preset=type] .groups{font-weight:700;gap:.4rem 1.4rem}
 [data-preset=type] .grid{gap:2.4rem clamp(1rem,2vw,1.6rem)}

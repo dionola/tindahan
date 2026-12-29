@@ -1,7 +1,7 @@
 import { raw } from 'hono/html'
 import type { Child } from 'hono/jsx'
 import { deliveryFee, peso, STATUSES, type CartLine, type Option, type Order, type OrderItem, type Product, type Settings } from './data'
-import { Drawing } from './samples'
+import { sampleUrl } from './samples'
 import { themeAttributes, themeCss } from './theme'
 
 export const imageUrl = (id: string) => `/image/${id}`
@@ -9,7 +9,7 @@ export function Shot({ product, eager }: { product: Pick<Product, 'title' | 'ima
   const { image, title } = product
   return (
     <div class="shot">
-      {image.startsWith('sample:') ? <Drawing name={image.slice(7)} />
+      {image.startsWith('sample:') ? <img src={sampleUrl(image.slice(7))} alt={title} loading={eager ? 'eager' : 'lazy'} />
         : image ? <img src={imageUrl(image)} alt={title} loading={eager ? 'eager' : 'lazy'} />
         : <span class="initial" aria-hidden="true">{title.slice(0, 1).toUpperCase()}</span>}
     </div>

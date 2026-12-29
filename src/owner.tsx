@@ -256,7 +256,7 @@ export function ProductsStep({ settings, count, samples, problem, note, problems
         <input type="file" name="file" accept=".csv,text/csv" required aria-label="CSV file" /><button>Upload</button>
       </form>
       {setup && <a class="option" href="/setup/products/new"><h2>Add one by hand</h2><p class="hint">With a photo, price and stock.</p></a>}
-      {samples > 0 ? <form method="post" action="/owner/samples/remove" class="option"><h2>{samples} sample products</h2><p class="hint">They are drawings in your shop’s colours. Remove them before you open.</p><button>Remove the samples</button></form>
+      {samples > 0 ? <form method="post" action="/owner/samples/remove" class="option"><h2>{samples} sample products</h2><p class="hint">They use sample photos from the project. Remove them and add your own before you open.</p><button>Remove the samples</button></form>
         : <form method="post" action="/owner/samples" class="option"><h2>Try it with samples</h2><p class="hint">Six {KINDS[settings.shop.kind]?.name.toLowerCase()} examples, like “{samplesFor(settings.shop.kind)[0].title}”. You can remove them in one click.</p><button>Add samples</button></form>}
       {setup && <><p>{count ? `You have ${count} ${count === 1 ? 'product' : 'products'}.` : 'You can also do this later.'}</p><form method="post"><Go setup label="Continue" /></form></>}
     </div>

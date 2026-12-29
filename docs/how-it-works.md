@@ -12,6 +12,7 @@ Email Routing ─────> the same Worker ──> inbox
 |---|---|
 | `src/index.tsx` | Every route: shop, setup, dashboard |
 | `src/theme.ts` | The eight looks, after the Diurne suite's themes. Runs in the Worker and in the browser, so the preview is exact |
+| `public/samples/` | Real sample product photos from Wikimedia Commons, with credits in `CREDITS.md` |
 | `src/data.ts` | Settings, products, search, orders |
 | `src/helper.ts` | The assistant and its spending limit |
 | `src/inbox.ts` | Conversations from chat, form and email |
