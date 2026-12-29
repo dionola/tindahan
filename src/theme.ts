@@ -3,20 +3,13 @@
  * browser uses the same code for the live preview, so what the owner sees while editing is what shoppers get.
  */
 export const FONTS = {
-  newsreader: { name: 'Newsreader', feel: 'Bookish', stack: 'Georgia, serif', weight: 500, track: '-0.02em' },
-  cormorant: { name: 'Cormorant', feel: 'Elegant', stack: 'Georgia, serif', weight: 600, track: '-0.01em' },
-  'instrument-sans': { name: 'Instrument Sans', feel: 'Neat', stack: 'system-ui, sans-serif', weight: 600, track: '-0.02em' },
-  figtree: { name: 'Figtree', feel: 'Friendly', stack: 'system-ui, sans-serif', weight: 700, track: '-0.02em' },
-  manrope: { name: 'Manrope', feel: 'Modern', stack: 'system-ui, sans-serif', weight: 700, track: '-0.03em' },
-  jost: { name: 'Jost', feel: 'Geometric', stack: 'system-ui, sans-serif', weight: 500, track: '0' },
-  sora: { name: 'Sora', feel: 'Techy', stack: 'system-ui, sans-serif', weight: 600, track: '-0.02em' },
-  nunito: { name: 'Nunito', feel: 'Soft', stack: 'system-ui, sans-serif', weight: 800, track: '-0.01em' },
-  archivo: { name: 'Archivo', feel: 'Sturdy', stack: 'system-ui, sans-serif', weight: 800, track: '-0.02em' },
-  'bricolage-grotesque': { name: 'Bricolage', feel: 'Handmade', stack: 'system-ui, sans-serif', weight: 700, track: '-0.03em' },
-  'baloo-2': { name: 'Baloo', feel: 'Bubbly', stack: 'system-ui, sans-serif', weight: 700, track: '-0.01em' },
-  fredoka: { name: 'Fredoka', feel: 'Playful', stack: 'system-ui, sans-serif', weight: 600, track: '0' },
-  unbounded: { name: 'Unbounded', feel: 'Loud', stack: 'system-ui, sans-serif', weight: 600, track: '-0.03em' },
-  anton: { name: 'Anton', feel: 'Poster', stack: 'Impact, sans-serif', weight: 400, track: '0' },
+  archivo: { name: 'Archivo', feel: 'Sans', stack: 'system-ui, sans-serif', weight: 640, track: '-0.02em' },
+  'instrument-serif': { name: 'Instrument Serif', feel: 'Editorial', stack: 'Georgia, serif', weight: 400, track: '-0.02em' },
+  'ibm-plex-mono': { name: 'IBM Plex Mono', feel: 'Typewriter', stack: 'ui-monospace, Menlo, monospace', weight: 500, track: '0' },
+  'abril-fatface': { name: 'Abril Fatface', feel: 'Ticket', stack: 'Georgia, serif', weight: 400, track: '0' },
+  'bagel-fat-one': { name: 'Bagel Fat One', feel: 'Sticker', stack: '"Arial Rounded MT Bold", sans-serif', weight: 400, track: '0.01em' },
+  'reenie-beanie': { name: 'Reenie Beanie', feel: 'Handwritten', stack: '"Comic Sans MS", cursive', weight: 400, track: '0' },
+  vt323: { name: 'VT323', feel: 'Terminal', stack: 'ui-monospace, Menlo, monospace', weight: 400, track: '0' },
 } as const
 export type FontId = keyof typeof FONTS
 
@@ -38,45 +31,49 @@ export type Colours = Record<keyof typeof COLOURS, string>
 export type Theme = Colours & Options & { preset: PresetId; heading: FontId; body: FontId; corners: number; columns: number }
 
 const preset = (name: string, vibe: string, theme: Omit<Theme, 'preset'>) => ({ name, vibe, theme })
+/**
+ * The eight themes follow the Diurne suite: Photo, Minimal, Big type, Magazine, One ink, Paper, Collage and Screen.
+ * Each sets the theme data below; its motif (ticket notches, scanlines, stickers, halftone dots) lives in shop.css.
+ */
 export const PRESETS = {
-  quiet: preset('Quiet Home', 'Calm and grown-up. Homeware, linen, ceramics.', {
-    bg: '#eceff1', surface: '#f8f9fa', ink: '#23272e', primary: '#6e2136', accent: '#8fa3ad', heading: 'newsreader', body: 'instrument-sans',
-    corners: 3, columns: 3, header: 'left', tone: 'plain', hero: 'split', card: 'plain', button: 'match', photo: 'portrait', spacing: 'airy', caps: 'normal' }),
-  bakery: preset('Bakery', 'Warm and generous. Bread, cakes, home cooking.', {
-    bg: '#ffe9a8', surface: '#fff8e1', ink: '#46160f', primary: '#b4231c', accent: '#f08a24', heading: 'baloo-2', body: 'nunito',
-    corners: 18, columns: 3, header: 'center', tone: 'plain', hero: 'banner', card: 'tint', button: 'pill', photo: 'square', spacing: 'normal', caps: 'normal' }),
-  street: preset('Street', 'Loud and sharp. Shirts, caps, sneakers.', {
-    bg: '#ffffff', surface: '#ffffff', ink: '#000000', primary: '#1f35ff', accent: '#e6ff3d', heading: 'anton', body: 'archivo',
-    corners: 0, columns: 4, header: 'left', tone: 'plain', hero: 'poster', card: 'outline', button: 'square', photo: 'portrait', spacing: 'cozy', caps: 'upper' }),
-  clean: preset('Clean Care', 'Fresh and trustworthy. Skincare, soap, wellness.', {
-    bg: '#eef7f8', surface: '#ffffff', ink: '#12343b', primary: '#0b6b78', accent: '#ff9e8a', heading: 'manrope', body: 'manrope',
-    corners: 14, columns: 4, header: 'left', tone: 'plain', hero: 'split', card: 'raised', button: 'pill', photo: 'square', spacing: 'normal', caps: 'normal' }),
-  garden: preset('Garden', 'Earthy and handmade. Plants, crafts, baskets.', {
-    bg: '#e3ecd2', surface: '#f3f7e9', ink: '#19301f', primary: '#1f5a35', accent: '#e88fb4', heading: 'bricolage-grotesque', body: 'figtree',
-    corners: 10, columns: 3, header: 'left', tone: 'brand', hero: 'split', card: 'tint', button: 'match', photo: 'portrait', spacing: 'normal', caps: 'normal' }),
-  playroom: preset('Playroom', 'Bright and bouncy. Toys, kids, party things.', {
-    bg: '#dff1ff', surface: '#ffffff', ink: '#1d2b64', primary: '#d92f6a', accent: '#ffd23f', heading: 'fredoka', body: 'nunito',
-    corners: 28, columns: 3, header: 'center', tone: 'plain', hero: 'banner', card: 'raised', button: 'pill', photo: 'square', spacing: 'normal', caps: 'normal' }),
-  night: preset('Night Market', 'Dark with neon. Gadgets, collectibles, late hours.', {
-    bg: '#141a38', surface: '#1f2750', ink: '#f1efff', primary: '#ffb52e', accent: '#ff5c93', heading: 'unbounded', body: 'sora',
-    corners: 12, columns: 4, header: 'left', tone: 'plain', hero: 'poster', card: 'tint', button: 'match', photo: 'square', spacing: 'cozy', caps: 'normal' }),
-  heirloom: preset('Heirloom', 'Formal and fine. Jewellery, gifts, keepsakes.', {
-    bg: '#f6f2f9', surface: '#ffffff', ink: '#2d1a3e', primary: '#4a2468', accent: '#b98a34', heading: 'cormorant', body: 'jost',
-    corners: 0, columns: 3, header: 'center', tone: 'plain', hero: 'simple', card: 'plain', button: 'square', photo: 'portrait', spacing: 'airy', caps: 'normal' }),
+  photo: preset('Photo', 'The picture is the page. Edge-to-edge photos on a dark ground.', {
+    bg: '#0c0d0e', surface: '#141518', ink: '#ffffff', primary: '#f3eee3', accent: '#f0b070', heading: 'archivo', body: 'archivo',
+    corners: 0, columns: 3, header: 'left', tone: 'plain', hero: 'poster', card: 'plain', button: 'pill', photo: 'portrait', spacing: 'normal', caps: 'normal' }),
+  space: preset('Minimal', 'Warm paper, light type, hairlines and a lot of air.', {
+    bg: '#f5f4f0', surface: '#f5f4f0', ink: '#141414', primary: '#141414', accent: '#cfcbc1', heading: 'archivo', body: 'archivo',
+    corners: 0, columns: 3, header: 'left', tone: 'plain', hero: 'split', card: 'plain', button: 'pill', photo: 'portrait', spacing: 'airy', caps: 'normal' }),
+  type: preset('Big type', 'Two colours and enormous heavy letters, turned over at each section.', {
+    bg: '#1b3fd0', surface: '#1b3fd0', ink: '#f4efe4', primary: '#f4efe4', accent: '#f4efe4', heading: 'archivo', body: 'archivo',
+    corners: 0, columns: 3, header: 'left', tone: 'plain', hero: 'poster', card: 'plain', button: 'square', photo: 'square', spacing: 'cozy', caps: 'normal' }),
+  magazine: preset('Magazine', 'Warm paper, serif headlines, hairlines and italic notes.', {
+    bg: '#f4f0e7', surface: '#f8f4ec', ink: '#17130f', primary: '#17130f', accent: '#c8402c', heading: 'instrument-serif', body: 'archivo',
+    corners: 0, columns: 3, header: 'left', tone: 'plain', hero: 'split', card: 'plain', button: 'square', photo: 'portrait', spacing: 'normal', caps: 'normal' }),
+  ink: preset('One ink', 'A single colour printed in dots on cream paper.', {
+    bg: '#f1ede2', surface: '#f1ede2', ink: '#1b3fd0', primary: '#1b3fd0', accent: '#c62f12', heading: 'archivo', body: 'archivo',
+    corners: 2, columns: 3, header: 'left', tone: 'plain', hero: 'poster', card: 'outline', button: 'match', photo: 'portrait', spacing: 'normal', caps: 'normal' }),
+  paper: preset('Paper', 'Tickets on brown card, set in fat serif and typewriter.', {
+    bg: '#c9b48e', surface: '#fbf6ea', ink: '#2a1d10', primary: '#2a1d10', accent: '#a8472e', heading: 'abril-fatface', body: 'ibm-plex-mono',
+    corners: 10, columns: 3, header: 'left', tone: 'plain', hero: 'banner', card: 'tint', button: 'match', photo: 'square', spacing: 'normal', caps: 'normal' }),
+  collage: preset('Collage', 'Cut out and stuck down, a little crooked.', {
+    bg: '#f5b3dc', surface: '#ffffff', ink: '#15131a', primary: '#ff4a2e', accent: '#3a4bff', heading: 'bagel-fat-one', body: 'archivo',
+    corners: 8, columns: 3, header: 'left', tone: 'plain', hero: 'poster', card: 'plain', button: 'match', photo: 'square', spacing: 'normal', caps: 'normal' }),
+  screen: preset('Screen', 'A green terminal in the dark, with scanlines.', {
+    bg: '#060906', surface: '#0a140d', ink: '#8dffa6', primary: '#8dffa6', accent: '#ffd34d', heading: 'vt323', body: 'ibm-plex-mono',
+    corners: 2, columns: 3, header: 'left', tone: 'plain', hero: 'poster', card: 'outline', button: 'match', photo: 'square', spacing: 'normal', caps: 'normal' }),
 }
 export type PresetId = keyof typeof PRESETS
 export const presetTheme = (id: PresetId): Theme => ({ preset: id, ...PRESETS[id].theme })
 
 /** What the shop sells decides which theme is suggested first and which sample products are offered. */
 export const KINDS: Record<string, { name: string; preset: PresetId }> = {
-  home: { name: 'Home and decor', preset: 'quiet' },
-  food: { name: 'Food and baking', preset: 'bakery' },
-  fashion: { name: 'Clothes and accessories', preset: 'street' },
-  beauty: { name: 'Beauty and wellness', preset: 'clean' },
-  plants: { name: 'Plants and crafts', preset: 'garden' },
-  kids: { name: 'Toys and kids', preset: 'playroom' },
-  gadgets: { name: 'Gadgets and collectibles', preset: 'night' },
-  gifts: { name: 'Jewellery and gifts', preset: 'heirloom' },
+  home: { name: 'Home and decor', preset: 'space' },
+  food: { name: 'Food and baking', preset: 'magazine' },
+  fashion: { name: 'Clothes and accessories', preset: 'type' },
+  beauty: { name: 'Beauty and wellness', preset: 'photo' },
+  plants: { name: 'Plants and crafts', preset: 'ink' },
+  kids: { name: 'Toys and kids', preset: 'collage' },
+  gadgets: { name: 'Gadgets and collectibles', preset: 'screen' },
+  gifts: { name: 'Jewellery and gifts', preset: 'paper' },
 }
 
 const has = <T extends object>(list: T, key: unknown): key is keyof T => typeof key === 'string' && Object.hasOwn(list, key)
@@ -87,7 +84,7 @@ const within = (value: unknown, min: number, max: number, fallback: number) => {
 
 /** Accepts anything (a form, saved data, a tampered request) and always returns a complete, safe theme. */
 export function parseTheme(input: Record<string, unknown>): Theme {
-  const theme = presetTheme(has(PRESETS, input.preset) ? input.preset : 'quiet')
+  const theme = presetTheme(has(PRESETS, input.preset) ? input.preset : 'space')
   for (const key of Object.keys(COLOURS) as (keyof Colours)[])
     if (typeof input[key] === 'string' && /^#[0-9a-f]{6}$/i.test(input[key])) theme[key] = input[key].toLowerCase()
   for (const key of Object.keys(OPTIONS) as (keyof Options)[])
@@ -153,7 +150,7 @@ export function themeCss(theme: Theme) {
   return last.css
 }
 /** Layout choices become attributes on <html>, so the preview can switch them without reloading. */
-export const themeAttributes = (theme: Theme) => ({ 'data-header': theme.header, 'data-tone': theme.tone, 'data-hero': theme.hero, 'data-card': theme.card })
+export const themeAttributes = (theme: Theme) => ({ 'data-preset': theme.preset, 'data-header': theme.header, 'data-tone': theme.tone, 'data-hero': theme.hero, 'data-card': theme.card })
 
 /** Colours the owner picked that had to be adjusted to stay readable. Shown as a note, never as an error. */
 export function readabilityNotes(theme: Theme): string[] {

@@ -45,7 +45,7 @@ You can stop at any point and carry on later. The preview on the right is your r
 |---|---|
 | 1. Name | Your shop's name, one line about it, what you sell, and a mobile number or email for shoppers |
 | 2. Logo | Choose a logo, and a big picture for the top of the page if you like. Both are optional |
-| 3. Look | Pick one of eight looks, then change colours, lettering, corners, spacing and layout |
+| 3. Look | Pick one of eight looks: Photo, Minimal, Big type, Magazine, One ink, Paper, Collage or Screen. Then change colours, lettering, corners, spacing and layout |
 | 4. Sign-in | Use the fingerprint, face or PIN of your device. **Save the recovery code it shows. It is shown once** |
 | 5. Payments | Cash on delivery works right away. Switch on GCash, Maya or bank transfer to show your details |
 | 6. Delivery | Tick the areas you deliver to and set each fee. You can add free delivery from an amount, and free pick-up |

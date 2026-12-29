@@ -65,7 +65,7 @@ await step('a logo is made smaller, uploaded and shown', async () => {
 })
 await step('every look changes the preview, and the logo can supply the colours', async () => {
   await heading('Pick a look')
-  assert.equal(await page.locator('input[name=preset]:checked').getAttribute('value'), 'bakery', 'food shops start with Bakery')
+  assert.equal(await page.locator('input[name=preset]:checked').getAttribute('value'), 'magazine', 'food shops start with Magazine')
   await page.waitForLoadState('load') // the preview counts too
   await page.frameLocator('iframe').locator('.card').nth(5).waitFor() // samples on the shelves while choosing
   const seen = new Set()
@@ -74,14 +74,14 @@ await step('every look changes the preview, and the logo can supply the colours'
     seen.add(await page.frameLocator('iframe').locator('body').evaluate((b) => { const s = getComputedStyle(b); return s.backgroundColor + s.fontFamily }))
   }
   assert.equal(seen.size, 8)
-  await page.locator('.presets label', { hasText: 'Bakery' }).click()
+  await page.locator('.presets label', { hasText: 'Magazine' }).click()
   await page.locator('.setup > main').evaluate((m) => m.scrollTo(0, 0))
   await shot('04-look')
   await page.getByText('Use the colours in my logo').click()
-  await page.waitForFunction(() => document.querySelector('input[name=primary]').value !== '#b4231c')
+  await page.waitForFunction(() => document.querySelector('input[name=primary]').value !== '#17130f')
   assert.match(await page.locator('input[name=primary]').inputValue(), /^#7[abc](1|2).a.$/, 'close to the purple in the logo')
   await page.getByRole('button', { name: 'Undo my changes' }).click()
-  assert.equal(await page.locator('input[name=primary]').inputValue(), '#b4231c')
+  assert.equal(await page.locator('input[name=primary]').inputValue(), '#17130f')
   await save()
 })
 await step('sign-in with a passkey gives a recovery code', async () => {

@@ -5,12 +5,13 @@
 Tindahan is Filipino for "shop". It is for small sellers who want their own shop, without a developer and without a
 monthly bill.
 
-![The eight looks](docs/images/looks.webp)
+![The eight looks: Photo, Minimal, Big type, Magazine, One ink, Paper, Collage and Screen](docs/images/looks.webp)
 
 ## What you get
 
 - **A guided setup.** Nine short steps: name, logo, look, sign-in, payments, delivery, products, assistant, open.
-- **Eight looks you can change.** Colours, lettering, corners, spacing and layout, with your real shop as a live
+- **Eight looks you can change.** Photo, Minimal, Big type, Magazine, One ink, Paper, Collage and Screen: the same
+  eight themes as the Diurne suite. Colours, lettering, corners, spacing and layout, with your real shop as a live
   preview. It can take the colours from your logo, and it keeps words readable whatever you pick.
 - **Cash on delivery.** GCash, Maya and bank transfer also work: shoppers see your details and send it themselves.
 - **One inbox.** Chats, contact form messages and emails on one page.
@@ -87,6 +88,7 @@ pnpm dev                         # http://localhost:8787
 pnpm test                        # rules and database
 pnpm test:assistant              # scores the chat assistant on the real model (uses about 800 of the free 10,000 units)
 pnpm test:browser                # sets up a shop and buys from it (needs `pnpm dev` on an empty database)
+pnpm record:docs                 # records the pictures in docs/images again (needs cwebp)
 ```
 
 The chat assistant needs `wrangler login`, because the AI model always runs on Cloudflare.

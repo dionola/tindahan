@@ -19,11 +19,16 @@ describe('themes', () => {
     }
   })
   it('ignores anything that is not a real choice, so no one can inject styles', () => {
-    const theme = parseTheme({ preset: 'street', bg: 'red;}body{display:none', heading: '__proto__', corners: '9999', columns: 'x', hero: 'constructor' })
-    expect(theme).toEqual({ ...presetTheme('street'), corners: 32 })
+    const theme = parseTheme({ preset: 'ink', bg: 'red;}body{display:none', heading: '__proto__', corners: '9999', columns: 'x', hero: 'constructor' })
+    expect(theme).toEqual({ ...presetTheme('ink'), corners: 32 })
     expect(themeCss(theme)).not.toContain('display')
   })
   it('names only fonts that exist', () => { for (const p of Object.values(PRESETS)) { expect(FONTS).toHaveProperty(p.theme.heading); expect(FONTS).toHaveProperty(p.theme.body) } })
+  it('offers the Diurne suite\'s eight themes, each a look of its own', () => {
+    expect(Object.values(PRESETS).map((p) => p.name)).toEqual(['Photo', 'Minimal', 'Big type', 'Magazine', 'One ink', 'Paper', 'Collage', 'Screen'])
+    expect(new Set(Object.values(PRESETS).map((p) => `${p.theme.bg}/${p.theme.heading}`)).size).toBe(8)
+    for (const p of Object.values(PRESETS)) expect(p.vibe.length).toBeLessThan(90)
+  })
 })
 
 describe('money and products', () => {

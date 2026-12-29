@@ -164,7 +164,7 @@ export function LookForm({ settings: { theme, brand, shop }, problem, note, setu
         <div data-notes>{readabilityNotes(theme).map((n) => <p class="hint">{n}</p>)}</div>
       </details>
       <details><summary>Lettering</summary>
-        {(['heading', 'body'] as const).map((slot) => <fieldset><legend>{slot === 'heading' ? 'Headings' : 'Everything else'}</legend><div class="fonts">{Object.entries(FONTS).filter(([id]) => slot === 'heading' || !['anton', 'unbounded'].includes(id)).map(([id, f]) => <label style={`font-family:"${id}",${f.stack};font-weight:${slot === 'heading' ? f.weight : 400}`}><input type="radio" name={slot} value={id} checked={theme[slot] === id} />{f.name}</label>)}</div></fieldset>)}
+        {(['heading', 'body'] as const).map((slot) => <fieldset><legend>{slot === 'heading' ? 'Headings' : 'Everything else'}</legend><div class="fonts">{Object.entries(FONTS).filter(([id]) => slot === 'heading' || !['abril-fatface', 'bagel-fat-one', 'reenie-beanie', 'vt323'].includes(id)).map(([id, f]) => <label style={`font-family:"${id}",${f.stack};font-weight:${slot === 'heading' ? f.weight : 400}`}><input type="radio" name={slot} value={id} checked={theme[slot] === id} />{f.name}</label>)}</div></fieldset>)}
         <Choice name="caps" label={LABELS.caps} theme={theme} />
       </details>
       <details><summary>Shapes and spacing</summary>

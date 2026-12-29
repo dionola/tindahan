@@ -11,13 +11,14 @@ Email Routing ─────> the same Worker ──> inbox
 | File | What it does |
 |---|---|
 | `src/index.tsx` | Every route: shop, setup, dashboard |
-| `src/theme.ts` | The looks. Runs in the Worker and in the browser, so the preview is exact |
+| `src/theme.ts` | The eight looks, after the Diurne suite's themes. Runs in the Worker and in the browser, so the preview is exact |
 | `src/data.ts` | Settings, products, search, orders |
 | `src/helper.ts` | The assistant and its spending limit |
 | `src/inbox.ts` | Conversations from chat, form and email |
 | `src/warm.ts` | Draws a few pretend pages at start, so first visits are quick |
 | `src/auth.ts` | Setup code, passkeys, recovery code, rate limits |
 | `src/shop.tsx`, `src/owner.tsx` | The pages |
+| `scripts/record-docs.mjs` | Records the pictures in `docs/images` and the owner's guide from a shop set up from scratch |
 
 ## Decisions
 
@@ -36,8 +37,11 @@ Measured on the free plan with 300 steady visits: 3 ms for a typical page, about
 worst, and none refused. Before these changes the worst was 55 ms. A shop that ever sees "Worker exceeded resource
 limits" should move to the $5 plan.
 
-**A theme is data, not code.** A look is a list of choices with fixed answers. `parseTheme` turns any input into a
-complete, safe theme. Text colours that would be hard to read are adjusted until they reach a contrast of 4.5.
+**A theme is data, not code.** A look is a list of choices with fixed answers, and the eight presets follow the
+Diurne suite: Photo, Minimal, Big type, Magazine, One ink, Paper, Collage and Screen. `parseTheme` turns any input
+into a complete, safe theme. Text colours that would be hard to read are adjusted until they reach a contrast of 4.5.
+Each preset's own motif (ticket notches, scanlines, stickers, halftone dots) is plain CSS keyed by `data-preset`, so
+changing colours or lettering keeps it.
 
 **Stock is protected by the database.** The order, its lines and the stock change are one transaction, and stock has
 a rule that it cannot go below zero. Each size or colour has its own stock, and the product shows their total.
